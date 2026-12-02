@@ -16,8 +16,7 @@ Workspace ini dikonfigurasi sebagai **Autonomous Multi-Agent Environment** denga
 ## Struktur Konfigurasi:
 - **Workspace Settings**: `.vscode/settings.json` (Izin terminal & workspace trust)
 - **Team Rules**: `.agents/rules/`
-- **Sub-Agent Personas**: `.agents/agents/` (`orchestrator`, `architect`, `tester`, `coder`, `reviewer`, `security-reviewer`)
-- **Loaded Skills**: `.agents/skills/` (`ponytail`, `tdd-workflow`, `systematic-debugging`, `command-runner`, `subagent-driven-development`)
+- **Sub-Agent Personas**: `.agents/agents/` (`orchestrator`, `tester`, `coder`, `reviewer`, `security-reviewer`)
 - **Execution Workflows**: `.agents/workflows/` (`orchestrate.md`, `review.md`, `bugfix-loop.md`, `execute-command.md`)
 - **MCP Bridge**: `.mcp.json`
 

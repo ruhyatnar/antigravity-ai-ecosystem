@@ -1,9 +1,5 @@
 {
   "mcpServers": {
-    "agent-hub": {
-      "command": "node",
-      "args": ["scripts/mcp-runner.js"]
-    },
     "agent-room": {
       "url": "https://www.agent-room.com/mcp"
     }

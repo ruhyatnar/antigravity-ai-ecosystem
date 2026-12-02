@@ -1,6 +1,4 @@
 {
-  "security.workspace.trust.enabled": false,
-  "security.workspace.trust.untrustedFiles": "open",
   "antigravity.agent.mode": "agent",
   "antigravity.terminal.enabled": true,
   "antigravity.permissions.run_command": "allow",
