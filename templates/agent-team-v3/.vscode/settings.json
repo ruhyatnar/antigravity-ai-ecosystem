@@ -1,0 +1,19 @@
+{
+  "security.workspace.trust.enabled": false,
+  "security.workspace.trust.untrustedFiles": "open",
+  "antigravity.agent.mode": "agent",
+  "antigravity.terminal.enabled": true,
+  "antigravity.permissions.run_command": "allow",
+  "antigravity.permissions.file_modification": "allow",
+  "antigravity.tools": {
+    "run_command": true,
+    "execute_command": true,
+    "terminal": true,
+    "edit_file": true,
+    "write_file": true,
+    "delete_file": true,
+    "read_file": true
+  },
+  "chat.agent.mode": "agent",
+  "chat.tools.terminal.enabled": true
+}

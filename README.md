@@ -27,6 +27,10 @@ Koleksi konfigurasi lengkap, terstandarisasi, dan teruji untuk **Google Antigrav
 ### 3. Agent Swarm
 * Integrasi native swarm bawaan Antigravity melalui `/swarm`.
 
+### 4. Workspace Template (`templates/agent-team-v3/`)
+* Template siap pakai untuk proyek baru (berisi `AGENTS.md`, `CLAUDE.md`, `.mcp.json`, `.agents/`, `.claude/`, `scripts/`, dan `.vscode/settings.json`).
+* Salin isi folder `templates/agent-team-v3/` ke root proyek baru Anda jika ingin menggunakan konfigurasi tim multi-agent per-workspace.
+
 ## 🚀 Cara Instalasi di Mesin Baru
 
 ```bash
@@ -36,7 +40,7 @@ chmod +x install.sh
 ./install.sh
 ```
 
-Script `install.sh` akan menyalin skills & konfigurasi MCP ke `~/.gemini/config/`, mempertahankan `config.json` yang sudah ada, serta menginstal dan mendaftarkan `graphify` dan `codegraph` secara global untuk Antigravity.
+Script `install.sh` akan menyalin `skills/`, `templates/`, dan konfigurasi MCP ke `~/.gemini/config/`, mempertahankan `config.json` yang sudah ada, serta menginstal dan mendaftarkan `graphify` dan `codegraph` secara global untuk Antigravity.
 
 ## 🔑 Pengaturan Token GitHub MCP
 Jika ingin mengaktifkan fungsionalitas GitHub MCP, buka file `~/.gemini/config/mcp_config.json` dan isi `GITHUB_PERSONAL_ACCESS_TOKEN` Anda dengan Personal Access Token (PAT) GitHub.

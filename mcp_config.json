@@ -15,7 +15,7 @@
       ]
     },
     "graphify": {
-      "command": "/home/ruhyatnar/.local/bin/graphify-mcp"
+      "command": "graphify-mcp"
     },
     "codegraph": {
       "command": "codegraph",

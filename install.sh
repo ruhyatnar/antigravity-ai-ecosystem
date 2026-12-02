@@ -15,6 +15,8 @@ else
 fi
 cp mcp_config.json "$TARGET_DIR/mcp_config.json"
 cp -r skills/* "$TARGET_DIR/skills/"
+mkdir -p "$TARGET_DIR/templates"
+cp -r templates/* "$TARGET_DIR/templates/"
 
 # 2. Setup uv and graphify if not present
 if ! command -v uv &> /dev/null; then
