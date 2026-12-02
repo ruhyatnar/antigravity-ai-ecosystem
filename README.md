@@ -28,19 +28,28 @@ Koleksi konfigurasi lengkap, terstandarisasi, dan teruji untuk **Google Antigrav
 * Integrasi native swarm bawaan Antigravity melalui `/swarm`.
 
 ### 4. Workspace Template (`templates/agent-team-v3/`)
-* Template siap pakai untuk proyek baru (berisi `AGENTS.md`, `CLAUDE.md`, `.mcp.json`, `.agents/`, `.claude/`, `scripts/`, dan `.vscode/settings.json`).
-* Salin isi folder `templates/agent-team-v3/` ke root proyek baru Anda jika ingin menggunakan konfigurasi tim multi-agent per-workspace.
+* Template siap pakai untuk proyek baru (berisi `AGENTS.md`, `CLAUDE.md`, `.mcp.json`, `.agents/`, `.claude/` sebagai symlink ke `.agents/`, `scripts/`, dan `.vscode/settings.json`).
+* Gunakan `./install.sh --workspace <dir>` (jangan copy manual) agar `.claude/{agents,rules,commands}` tetap berupa symlink tanpa duplikasi.
 
-## 🚀 Cara Instalasi di Mesin Baru
+## 🚀 Cara Instalasi & Verifikasi
 
 ```bash
 git clone https://github.com/ruhyatnar/antigravity-ai-ecosystem.git
 cd antigravity-ai-ecosystem
 chmod +x install.sh
+
+# 1. Install / sync global (~/.gemini/config/) secara idempoten + verifikasi
 ./install.sh
+
+# 2. Pasang / sync template multi-agent ke workspace proyek (deduplikasi otomatis)
+./install.sh --workspace /path/to/project
+
+# 3. Verifikasi saja (read-only) untuk global dan opsional workspace
+./install.sh --verify
+./install.sh --verify /path/to/project
 ```
 
-Script `install.sh` akan menyalin `skills/`, `templates/`, dan konfigurasi MCP ke `~/.gemini/config/`, mempertahankan `config.json` yang sudah ada, serta menginstal dan mendaftarkan `graphify` dan `codegraph` secara global untuk Antigravity.
+`install.sh` menyinkronkan `skills/` dan `templates/` secara bersih (tanpa duplikasi), mempertahankan `config.json` dan `mcp_config.json` yang sudah ada, menginstal serta mendaftarkan `graphify` dan `codegraph` secara global, dan mendeteksi duplikasi skill/config antar global dan workspace.
 
 ## 🔑 Pengaturan Token GitHub MCP
 Jika ingin mengaktifkan fungsionalitas GitHub MCP, buka file `~/.gemini/config/mcp_config.json` dan isi `GITHUB_PERSONAL_ACCESS_TOKEN` Anda dengan Personal Access Token (PAT) GitHub.
